@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: #0d0f0e;
+    background: #0c0e0d;
     color: #e4eae7;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.55;
@@ -16,14 +16,14 @@
   }
   a { color: inherit; text-decoration: none; }
 
-  /* Header sito */
+  /* Header del sito (stile Bardi) */
   .site-header {
     background: #101412;
     border-bottom: 1px solid #1d2923;
     padding: 16px 4% 12px;
   }
   .header-top {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -31,16 +31,35 @@
     flex-wrap: wrap;
     gap: 14px;
   }
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #7ef2c2, #267856 70%, #11241c);
+    border: 1px solid #47b888;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #08120e;
+    font-weight: 800;
+    font-size: 0.85rem;
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+  }
   .brand-title {
     font-family: 'Cinzel', serif;
-    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     letter-spacing: 3px;
     color: #9be7c4;
     font-weight: 700;
   }
   .brand-sub {
-    font-size: 0.7rem;
-    letter-spacing: 2.5px;
+    font-size: 0.68rem;
+    letter-spacing: 2.4px;
     color: #82968c;
     text-transform: uppercase;
     margin-top: 2px;
@@ -50,7 +69,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 18px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: #c8d3ce;
@@ -61,19 +80,19 @@
     border: 1px solid #2b3831;
     border-radius: 999px;
     padding: 5px 12px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: #9fb0a8;
   }
   .cat-bar {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 12px auto 0;
     padding-top: 10px;
     border-top: 1px solid #18221d;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    font-size: 0.68rem;
-    letter-spacing: 1.4px;
+    font-size: 0.66rem;
+    letter-spacing: 1.3px;
     text-transform: uppercase;
     color: #8ea399;
   }
@@ -127,14 +146,17 @@
     font-size: 0.96rem;
   }
 
-  /* Foto e bolla nota */
-  .gallery { display: flex; flex-direction: column; gap: 26px; }
+  /* Foto, bolla rotante e nota a scomparsa */
+  .gallery { display: flex; flex-direction: column; gap: 28px; }
   .photo-item {
     background: #141917;
     border: 1px solid #222e28;
     border-radius: 14px;
     padding: 16px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  }
+  .photo-stage {
+    position: relative;
   }
   .photo-item img {
     width: 100%;
@@ -145,14 +167,52 @@
     margin: 0 auto;
     background: #090b0a;
   }
+
+  /* Bolla rotante */
+  .note-bubble-btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 231, 183, 0.65);
+    background: rgba(16, 26, 21, 0.88);
+    color: #6ee7b7;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    transition: transform 0.35s ease, background-color 0.2s ease, border-color 0.2s ease;
+    z-index: 5;
+  }
+  .note-bubble-btn:hover {
+    transform: rotate(180deg) scale(1.06);
+    background: #1d3228;
+    border-color: #6ee7b7;
+  }
+  .note-bubble-btn.open {
+    transform: rotate(90deg);
+    background: #34d399;
+    color: #07120d;
+    border-color: #6ee7b7;
+  }
+  .note-bubble-btn.open:hover {
+    transform: rotate(270deg) scale(1.06);
+  }
+
   .photo-caption {
     margin-top: 12px;
     font-size: 0.92rem;
     color: #dce5e0;
   }
 
-  /* Bolla dedicata alle note */
-  .note-bubble {
+  /* Pannello nota nascosto finché non si clicca la bolla */
+  .note-panel {
+    display: none;
     margin-top: 12px;
     background: #1a241f;
     border: 1px solid #2c4137;
@@ -164,16 +224,15 @@
     line-height: 1.55;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
   }
-  .note-bubble a {
+  .note-panel.open {
+    display: block;
+  }
+  .note-panel a {
     color: #6ee7b7;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .note-bubble a:hover { color: #a7f3d0; }
-
-  .back-row { margin-bottom: 14px; }
-  .back-link { font-size: 0.82rem; color: #8ea59b; }
-  .back-link:hover { color: #6ee7b7; }
+  .note-panel a:hover { color: #a7f3d0; }
 
   .site-footer {
     border-top: 1px solid #1d2923;
@@ -190,42 +249,41 @@
 <body>
 <header class="site-header">
   <div class="header-top">
-    <div>
-      <a href="../../index.html" class="brand-title">SCATTI A SPASSO</a>
-      <div class="brand-sub">PORTFOLIO OF STEFANO ADAMI</div>
-    </div>
+    <a href="../../../index_inglese.html" class="brand-link">
+      <span class="brand-emblem">✦</span>
+      <div>
+        <div class="brand-title">SCATTI A SPASSO</div>
+        <div class="brand-sub">PORTFOLIO OF STEFANO ADAMI</div>
+      </div>
+    </a>
     <nav class="main-nav">
-      <a href="../../index.html">HOME</a>
-      <a href="../../chi-sono.html">ABOUT ME</a>
-      <a href="../../attrezzatura.html">GEAR</a>
-      <span class="search-pill">🔍 Cerca foto...</span>
-      <a href="../../contattami.html">CONTACT</a>
+      <a href="../../../index_inglese.html">HOME</a>
+      <a href="../../../index_inglese.html">ABOUT ME</a>
+      <a href="../../../index_inglese.html">GEAR</a>
+      <span class="search-pill">🔍 Search photo...</span>
+      <a href="../../../index_inglese.html">CONTACT</a>
       <a href="../storie_inglese.html">DIARIES</a>
     </nav>
   </div>
   <div class="cat-bar">
-    <a href="../storie_inglese.html" class="">ALL</a>
-    <a href="../storie_inglese.html" class="">LANDSCAPES</a>
-    <a href="../storie_inglese.html" class="">NATURE</a>
-    <a href="../storie_inglese.html" class="">FAUNA</a>
-    <a href="../storie_inglese.html" class="">MACRO</a>
-    <a href="../storie_inglese.html" class="">EVENTS</a>
-    <a href="../storie_inglese.html" class="">STREET PHOTOGRAPHY</a>
-    <a href="../storie_inglese.html" class="">SPORTS</a>
-    <a href="../storie_inglese.html" class="">ASTROPHOTOGRAPHY</a>
-    <a href="../storie_inglese.html" class="">FLOWERS & FLORA</a>
-    <a href="../storie_inglese.html" class="">ARCHITECTURE</a>
-    <a href="../storie_inglese.html" class="">BLACK & WHITE</a>
-    <a href="../storie_inglese.html" class="">ABSTRACT</a>
-    <a href="../storie_inglese.html" class="active">DIARIES</a>
+    <a href="../../../index_inglese.html" class="">ALL</a>
+    <a href="../../../index_inglese.html" class="">LANDSCAPES</a>
+    <a href="../../../index_inglese.html" class="">NATURE</a>
+    <a href="../../../index_inglese.html" class="">FAUNA</a>
+    <a href="../../../index_inglese.html" class="">MACRO</a>
+    <a href="../../../index_inglese.html" class="">EVENTS</a>
+    <a href="../../../index_inglese.html" class="">STREET PHOTOGRAPHY</a>
+    <a href="../../../index_inglese.html" class="">SPORTS</a>
+    <a href="../../../index_inglese.html" class="">ASTROPHOTOGRAPHY</a>
+    <a href="../../../index_inglese.html" class="">FLOWERS & FLORA</a>
+    <a href="../../../index_inglese.html" class="">ARCHITECTURE</a>
+    <a href="../../../index_inglese.html" class="">BLACK & WHITE</a>
+    <a href="../../../index_inglese.html" class="">ABSTRACT</a>
+    <a href="../../../index_inglese.html" class="active">DIARIES</a>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="back-row">
-    <a href="../storie_inglese.html" class="back-link">← Back to Stories</a>
-  </div>
-
   <section class="diary-hero-card">
     <div class="diary-hero-top">
       <span class="diary-date" id="diaryDate">July 14, 2013</span>
@@ -244,7 +302,7 @@
 
 <script>
 (async () => {
-  const fallback = {"titolo":"Vigoleno Castle","data":"July 14, 2013","sottotitolo":"Vigoleno Castle and hamlet in the municipality of Vernasca","foto":[{"file":"QR0A0678.JPG","didascalia":"","nota":"The <a href=\"https://en.wikipedia.org/wiki/Castello_di_Vigoleno\" target=\"_blank\" rel=\"noopener\">Castello di Vigoleno</a> is located in the village of the same name in <a href=\"https://www.google.com/maps/place/29010+Vigoleno+PC/@44.8165313,9.9000083,439m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47808b8b8a90c cc1:0x146777564be532f3!8m2!3d44.8170257!4d9.9004169!16s%2Fg%2F11ksfyhqf?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D\" target=\"_blank\" rel=\"noopener\">Vigoleno</a> in the province of Piacenza. It is a small but beautiful village perfectly preserved among the Piacenza hills"},{"file":"20130714_133750.jpg","didascalia":"","nota":""},{"file":"QR0A0590.JPG","didascalia":"","nota":""},{"file":"QR0A0591.JPG","didascalia":"","nota":""},{"file":"QR0A0591a.jpg","didascalia":"","nota":""},{"file":"QR0A0617.JPG","didascalia":"","nota":""},{"file":"QR0A0618.JPG","didascalia":"","nota":"In addition to the castle, there is the tiny, but absolutely worth-visiting Romanesque parish church of San Giorgio."},{"file":"QR0A0622.JPG","didascalia":"","nota":""},{"file":"QR0A0635.JPG","didascalia":"","nota":""},{"file":"QR0A0657.JPG","didascalia":"","nota":""},{"file":"QR0A0675.JPG","didascalia":"","nota":""}]};
+  const fallback = {"titolo":"Vigoleno Castle","data":"July 14, 2013","sottotitolo":"Vigoleno Castle and hamlet in the municipality of Vernasca","foto":[{"file":"QR0A0678.JPG","didascalia":"","nota":"Il   <a href=\"https://en.wikipedia.org/wiki/Castello_di_Vigoleno\" target=\"_blank\" rel=\"noopener\">castello di Vigoleno</a> si trova nell'omonimo borgo di  <a href=\"https://www.google.com/maps/place/29010+Vigoleno+PC/@44.8165313,9.9000083,439m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47808b8b8a90ccc1:0x146777564be532f3!8m2!3d44.8170257!4d9.9004169!16s%2Fg%2F11ksfyhqf?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D\" target=\"_blank\" rel=\"noopener\">Vigoleno</a> in provincia di Piacenza. E' un piccolo, ma bellissimo borgo perfettamente conservato tra le colline piacentine"},{"file":"20130714_133750.jpg","didascalia":"","nota":""},{"file":"QR0A0590.JPG","didascalia":"","nota":""},{"file":"QR0A0591.JPG","didascalia":"","nota":""},{"file":"QR0A0591a.jpg","didascalia":"","nota":""},{"file":"QR0A0617.JPG","didascalia":"","nota":""},{"file":"QR0A0618.JPG","didascalia":"","nota":""},{"file":"QR0A0622.JPG","didascalia":"","nota":""},{"file":"QR0A0635.JPG","didascalia":"","nota":""},{"file":"QR0A0657.JPG","didascalia":"","nota":""},{"file":"QR0A0675.JPG","didascalia":"","nota":""}]};
   let data = fallback;
   try {
     const res = await fetch("14-07-13_Vigoleno_inglese.json", { cache: "no-store" });
@@ -259,9 +317,12 @@
   if (data.sottotitolo) document.getElementById("diarySubtitle").textContent = data.sottotitolo;
 
   const gallery = document.getElementById("gallery");
-  (data.foto || []).forEach(item => {
+  (data.foto || []).forEach((item, i) => {
     const card = document.createElement("article");
     card.className = "photo-item";
+
+    const stage = document.createElement("div");
+    stage.className = "photo-stage";
 
     const rawFile = (item.file || "").trim();
     const img = document.createElement("img");
@@ -275,7 +336,32 @@
         img.src = "foto/" + rawFile;
       }
     };
-    card.appendChild(img);
+    stage.appendChild(img);
+
+    const hasNote = Boolean(item.nota && String(item.nota).trim());
+    let notePanel = null;
+
+    if (hasNote) {
+      notePanel = document.createElement("div");
+      notePanel.className = "note-panel";
+      notePanel.id = "note-panel-" + i;
+      notePanel.innerHTML = item.nota;
+
+      const bubbleBtn = document.createElement("button");
+      bubbleBtn.type = "button";
+      bubbleBtn.className = "note-bubble-btn";
+      bubbleBtn.setAttribute("aria-label", "Show photo note");
+      bubbleBtn.setAttribute("aria-expanded", "false");
+      bubbleBtn.textContent = "✦";
+      bubbleBtn.addEventListener("click", () => {
+        const isOpen = notePanel.classList.toggle("open");
+        bubbleBtn.classList.toggle("open", isOpen);
+        bubbleBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      stage.appendChild(bubbleBtn);
+    }
+
+    card.appendChild(stage);
 
     if (item.didascalia) {
       const cap = document.createElement("p");
@@ -284,11 +370,8 @@
       card.appendChild(cap);
     }
 
-    if (item.nota && String(item.nota).trim()) {
-      const bubble = document.createElement("div");
-      bubble.className = "note-bubble";
-      bubble.innerHTML = item.nota;
-      card.appendChild(bubble);
+    if (notePanel) {
+      card.appendChild(notePanel);
     }
 
     gallery.appendChild(card);
