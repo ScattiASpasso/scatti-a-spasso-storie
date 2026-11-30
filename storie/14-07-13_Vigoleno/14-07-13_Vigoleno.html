@@ -7,61 +7,291 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0c0c0c; color: #dcdcdc; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; padding: 28px 4% 80px; }
-  .wrap { max-width: 960px; margin: 0 auto; }
-  .top-link { display: inline-block; margin-bottom: 18px; color: #6ee7b7; text-decoration: none; font-size: 0.9rem; }
-  h1 { font-family: 'Cinzel', serif; color: #6ee7b7; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: 1.5px; }
-  .meta-date { color: #8ea59b; font-size: 0.92rem; margin: 6px 0 12px; }
-  .subtitle { color: #c7d4ce; margin-bottom: 28px; }
-  .gallery { display: flex; flex-direction: column; gap: 28px; }
-  figure { background: #111815; border: 1px solid #1e3329; border-radius: 14px; padding: 16px; }
-  figure img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto 12px; background: #080a09; }
-  figcaption { font-weight: 600; color: #e6ece9; margin-bottom: 6px; }
-  .nota { font-size: 0.94rem; color: #a7bcb3; }
-  .nota a { color: #6ee7b7; }
+  body {
+    background: #0d0f0e;
+    color: #e4eae7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header sito */
+  .site-header {
+    background: #101412;
+    border-bottom: 1px solid #1d2923;
+    padding: 16px 4% 12px;
+  }
+  .header-top {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    letter-spacing: 3px;
+    color: #9be7c4;
+    font-weight: 700;
+  }
+  .brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+    color: #82968c;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.76rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c8d3ce;
+  }
+  .main-nav a:hover { color: #6ee7b7; }
+  .search-pill {
+    background: #171d1a;
+    border: 1px solid #2b3831;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    color: #9fb0a8;
+  }
+  .cat-bar {
+    max-width: 1240px;
+    margin: 12px auto 0;
+    padding-top: 10px;
+    border-top: 1px solid #18221d;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #8ea399;
+  }
+  .cat-bar a:hover, .cat-bar a.active { color: #6ee7b7; }
+
+  /* Contenuto diario */
+  .wrap { max-width: 960px; margin: 28px auto 70px; padding: 0 3%; }
+
+  /* Box intestazione diario con badge DIARI */
+  .diary-hero-card {
+    background: #141a17;
+    border: 1px solid #223029;
+    border-radius: 14px;
+    padding: 20px 24px 22px;
+    margin-bottom: 26px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+  .diary-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .diary-date {
+    font-size: 0.76rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #889e93;
+  }
+  .diary-badge {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7ee3b4;
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .diary-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    letter-spacing: 1.8px;
+    color: #eef3f0;
+    margin-bottom: 6px;
+  }
+  .diary-subtitle {
+    font-style: italic;
+    color: #a9bdb3;
+    font-size: 0.96rem;
+  }
+
+  /* Foto e bolla nota */
+  .gallery { display: flex; flex-direction: column; gap: 26px; }
+  .photo-item {
+    background: #141917;
+    border: 1px solid #222e28;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  }
+  .photo-item img {
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    background: #090b0a;
+  }
+  .photo-caption {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: #dce5e0;
+  }
+
+  /* Bolla dedicata alle note */
+  .note-bubble {
+    margin-top: 12px;
+    background: #1a241f;
+    border: 1px solid #2c4137;
+    border-left: 4px solid #34d399;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #cfe0d8;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+  .note-bubble a {
+    color: #6ee7b7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .note-bubble a:hover { color: #a7f3d0; }
+
+  .back-row { margin-bottom: 14px; }
+  .back-link { font-size: 0.82rem; color: #8ea59b; }
+  .back-link:hover { color: #6ee7b7; }
+
+  .site-footer {
+    border-top: 1px solid #1d2923;
+    padding: 18px 4%;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #798d83;
+    background: #0e1210;
+  }
 </style>
 </head>
 <body>
+<header class="site-header">
+  <div class="header-top">
+    <div>
+      <a href="../../index.html" class="brand-title">SCATTI A SPASSO</a>
+      <div class="brand-sub">PORTFOLIO DI STEFANO ADAMI</div>
+    </div>
+    <nav class="main-nav">
+      <a href="../../index.html">HOME</a>
+      <a href="../../chi-sono.html">CHI SONO</a>
+      <a href="../../attrezzatura.html">ATTREZZATURA</a>
+      <span class="search-pill">🔍 Cerca foto...</span>
+      <a href="../../contattami.html">CONTATTAMI</a>
+      <a href="../storie.html">DIARI</a>
+    </nav>
+  </div>
+  <div class="cat-bar">
+    <a href="../storie.html" class="">TUTTE</a>
+    <a href="../storie.html" class="">PAESAGGI</a>
+    <a href="../storie.html" class="">NATURA</a>
+    <a href="../storie.html" class="">FAUNA</a>
+    <a href="../storie.html" class="">MACRO</a>
+    <a href="../storie.html" class="">EVENTI</a>
+    <a href="../storie.html" class="">STREET PHOTOGRAPHY</a>
+    <a href="../storie.html" class="">SPORT</a>
+    <a href="../storie.html" class="">ASTROFOTOGRAFIA</a>
+    <a href="../storie.html" class="">FIORI E FLORA</a>
+    <a href="../storie.html" class="">STRUTTURE E ARCHITETTURE</a>
+    <a href="../storie.html" class="">BIANCO E NERO</a>
+    <a href="../storie.html" class="">ASTRATTA</a>
+    <a href="../storie.html" class="active">DIARI</a>
+  </div>
+</header>
+
 <div class="wrap">
-  <a class="top-link" href="../storie.html">← Torna alle Storie</a>
-  <header>
-    <h1 id="diaryTitle">Castello di Vigoleno</h1>
-    <p class="meta-date" id="diaryDate">14 Luglio 2013</p>
-    <p class="subtitle" id="diarySubtitle">Castello e frazione di Vigoleno nel comune di Vernasca</p>
-  </header>
+  <div class="back-row">
+    <a href="../storie.html" class="back-link">← Torna alle Storie</a>
+  </div>
+
+  <section class="diary-hero-card">
+    <div class="diary-hero-top">
+      <span class="diary-date" id="diaryDate">14 Luglio 2013</span>
+      <span class="diary-badge">DIARI</span>
+    </div>
+    <h1 class="diary-title" id="diaryTitle">Castello di Vigoleno</h1>
+    <p class="diary-subtitle" id="diarySubtitle">Castello e frazione di Vigoleno nel comune di Vernasca</p>
+  </section>
+
   <main class="gallery" id="gallery"></main>
 </div>
+
+<footer class="site-footer">
+  © 2026 SCATTI A SPASSO — STEFANO ADAMI
+</footer>
+
 <script>
 (async () => {
-  const fallback = {"titolo":"Castello di Vigoleno","data":"14 Luglio 2013","sottotitolo":"Castello e frazione di Vigoleno nel comune di Vernasca","foto":[{"file":"20130714_133750.jpg","didascalia":"","nota":"Il   <a href=\"https://it.wikipedia.org/wiki/Castello_di_Vigoleno\" target=\"_blank\" rel=\"noopener\">castello di Vigoleno</a> si trova nell'omonimo borgo di  <a href=\"https://www.google.com/maps/place/29010+Vigoleno+PC/@44.8165313,9.9000083,439m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47808b8b8a90ccc1:0x146777564be532f3!8m2!3d44.8170257!4d9.9004169!16s%2Fg%2F11ksfyhqf?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D\" target=\"_blank\" rel=\"noopener\">Vigoleno</a> in provincia di Piacenza. E' un piccolo, ma bellissimo borgo perfettamente conservato tra le colline piacentine"},{"file":"QR0A0590.JPG","didascalia":"","nota":""},{"file":"QR0A0591.JPG","didascalia":"","nota":""},{"file":"QR0A0591a.jpg","didascalia":"","nota":""},{"file":"QR0A0617.JPG","didascalia":"","nota":""},{"file":"QR0A0618.JPG","didascalia":"","nota":"Oltre al castello la minuscola, ma assolutamente da visitare pieve romanica di San Giorgio."},{"file":"QR0A0622.JPG","didascalia":"","nota":""},{"file":"QR0A0635.JPG","didascalia":"","nota":""},{"file":"QR0A0657.JPG","didascalia":"","nota":""},{"file":"QR0A0675.JPG","didascalia":"","nota":""},{"file":"QR0A0678.JPG","didascalia":"","nota":""}]};
+  const fallback = {"titolo":"Castello di Vigoleno","data":"14 Luglio 2013","sottotitolo":"Castello e frazione di Vigoleno nel comune di Vernasca","foto":[{"file":"QR0A0678.JPG","didascalia":"","nota":"Il   <a href=\"https://it.wikipedia.org/wiki/Castello_di_Vigoleno\" target=\"_blank\" rel=\"noopener\">castello di Vigoleno</a> si trova nell'omonimo borgo di  <a href=\"https://www.google.com/maps/place/29010+Vigoleno+PC/@44.8165313,9.9000083,439m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47808b8b8a90ccc1:0x146777564be532f3!8m2!3d44.8170257!4d9.9004169!16s%2Fg%2F11ksfyhqf?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D\" target=\"_blank\" rel=\"noopener\">Vigoleno</a> in provincia di Piacenza. E' un piccolo, ma bellissimo borgo perfettamente conservato tra le colline piacentine"},{"file":"20130714_133750.jpg","didascalia":"","nota":""},{"file":"QR0A0590.JPG","didascalia":"","nota":""},{"file":"QR0A0591.JPG","didascalia":"","nota":""},{"file":"QR0A0591a.jpg","didascalia":"","nota":""},{"file":"QR0A0617.JPG","didascalia":"","nota":""},{"file":"QR0A0618.JPG","didascalia":"","nota":"Oltre al castello la minuscola, ma assolutamente da visitare pieve romanica di San Giorgio."},{"file":"QR0A0622.JPG","didascalia":"","nota":""},{"file":"QR0A0635.JPG","didascalia":"","nota":""},{"file":"QR0A0657.JPG","didascalia":"","nota":""},{"file":"QR0A0675.JPG","didascalia":"","nota":""}]};
   let data = fallback;
   try {
     const res = await fetch("14-07-13_Vigoleno.json", { cache: "no-store" });
     if (res.ok) data = await res.json();
   } catch (_) {}
-  if (data.titolo) document.getElementById("diaryTitle").textContent = data.titolo;
+
+  if (data.titolo) {
+    document.getElementById("diaryTitle").textContent = data.titolo;
+    document.title = data.titolo + " — Scatti a Spasso";
+  }
   if (data.data) document.getElementById("diaryDate").textContent = data.data;
   if (data.sottotitolo) document.getElementById("diarySubtitle").textContent = data.sottotitolo;
+
   const gallery = document.getElementById("gallery");
   (data.foto || []).forEach(item => {
-    const fig = document.createElement("figure");
+    const card = document.createElement("article");
+    card.className = "photo-item";
+
+    const rawFile = (item.file || "").trim();
     const img = document.createElement("img");
-    img.src = item.file || "";
-    img.alt = item.didascalia || item.file || "";
+    img.src = rawFile;
+    img.alt = item.didascalia || rawFile;
     img.loading = "lazy";
-    fig.appendChild(img);
+    img.onerror = () => {
+      if (img.dataset.fb) return;
+      img.dataset.fb = "1";
+      if (!rawFile.includes("/") && !rawFile.startsWith("http")) {
+        img.src = "foto/" + rawFile;
+      }
+    };
+    card.appendChild(img);
+
     if (item.didascalia) {
-      const cap = document.createElement("figcaption");
+      const cap = document.createElement("p");
+      cap.className = "photo-caption";
       cap.textContent = item.didascalia;
-      fig.appendChild(cap);
+      card.appendChild(cap);
     }
-    if (item.nota) {
-      const note = document.createElement("div");
-      note.className = "nota";
-      note.innerHTML = item.nota;
-      fig.appendChild(note);
+
+    if (item.nota && String(item.nota).trim()) {
+      const bubble = document.createElement("div");
+      bubble.className = "note-bubble";
+      bubble.innerHTML = item.nota;
+      card.appendChild(bubble);
     }
-    gallery.appendChild(fig);
+
+    gallery.appendChild(card);
   });
 })();
 </script>
