@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castello di Vigoleno — Scatti a Spasso</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0c0c0c; color: #dcdcdc; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; padding: 28px 4% 80px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .top-link { display: inline-block; margin-bottom: 18px; color: #6ee7b7; text-decoration: none; font-size: 0.9rem; }
+  h1 { font-family: 'Cinzel', serif; color: #6ee7b7; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: 1.5px; }
+  .meta-date { color: #8ea59b; font-size: 0.92rem; margin: 6px 0 12px; }
+  .subtitle { color: #c7d4ce; margin-bottom: 28px; }
+  .gallery { display: flex; flex-direction: column; gap: 28px; }
+  figure { background: #111815; border: 1px solid #1e3329; border-radius: 14px; padding: 16px; }
+  figure img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto 12px; background: #080a09; }
+  figcaption { font-weight: 600; color: #e6ece9; margin-bottom: 6px; }
+  .nota { font-size: 0.94rem; color: #a7bcb3; }
+  .nota a { color: #6ee7b7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="top-link" href="../storie.html">← Torna alle Storie</a>
+  <header>
+    <h1 id="diaryTitle">Castello di Vigoleno</h1>
+    <p class="meta-date" id="diaryDate">14 Luglio 2013</p>
+    <p class="subtitle" id="diarySubtitle">Castello e frazione di Vigoleno nel comune di Vernasca</p>
+  </header>
+  <main class="gallery" id="gallery"></main>
+</div>
+<script>
+(async () => {
+  const fallback = {"titolo":"Castello di Vigoleno","data":"14 Luglio 2013","sottotitolo":"Castello e frazione di Vigoleno nel comune di Vernasca","foto":[{"file":"20130714_133750.jpg","didascalia":"","nota":"Il   <a href=\"https://it.wikipedia.org/wiki/Castello_di_Vigoleno\" target=\"_blank\" rel=\"noopener\">castello di Vigoleno</a> si trova nell'omonimo borgo di  <a href=\"https://www.google.com/maps/place/29010+Vigoleno+PC/@44.8165313,9.9000083,439m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47808b8b8a90ccc1:0x146777564be532f3!8m2!3d44.8170257!4d9.9004169!16s%2Fg%2F11ksfyhqf?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D\" target=\"_blank\" rel=\"noopener\">Vigoleno</a> in provincia di Piacenza. E' un piccolo, ma bellissimo borgo perfettamente conservato tra le colline piacentine"},{"file":"QR0A0590.JPG","didascalia":"","nota":""},{"file":"QR0A0591.JPG","didascalia":"","nota":""},{"file":"QR0A0591a.jpg","didascalia":"","nota":""},{"file":"QR0A0617.JPG","didascalia":"","nota":""},{"file":"QR0A0618.JPG","didascalia":"","nota":"Oltre al castello la minuscola, ma assolutamente da visitare pieve romanica di San Giorgio."},{"file":"QR0A0622.JPG","didascalia":"","nota":""},{"file":"QR0A0635.JPG","didascalia":"","nota":""},{"file":"QR0A0657.JPG","didascalia":"","nota":""},{"file":"QR0A0675.JPG","didascalia":"","nota":""},{"file":"QR0A0678.JPG","didascalia":"","nota":""}]};
+  let data = fallback;
+  try {
+    const res = await fetch("14-07-13_Vigoleno.json", { cache: "no-store" });
+    if (res.ok) data = await res.json();
+  } catch (_) {}
+  if (data.titolo) document.getElementById("diaryTitle").textContent = data.titolo;
+  if (data.data) document.getElementById("diaryDate").textContent = data.data;
+  if (data.sottotitolo) document.getElementById("diarySubtitle").textContent = data.sottotitolo;
+  const gallery = document.getElementById("gallery");
+  (data.foto || []).forEach(item => {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = item.file || "";
+    img.alt = item.didascalia || item.file || "";
+    img.loading = "lazy";
+    fig.appendChild(img);
+    if (item.didascalia) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = item.didascalia;
+      fig.appendChild(cap);
+    }
+    if (item.nota) {
+      const note = document.createElement("div");
+      note.className = "nota";
+      note.innerHTML = item.nota;
+      fig.appendChild(note);
+    }
+    gallery.appendChild(fig);
+  });
+})();
+</script>
+</body>
+</html>
