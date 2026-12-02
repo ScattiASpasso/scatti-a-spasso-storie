@@ -348,7 +348,6 @@
             -webkit-touch-callout: none;
         }
 
-        /* Bolla d'aria SVG in basso a destra sulla foto */
         .bubble-btn {
             position: absolute;
             right: 14px;
@@ -385,7 +384,6 @@
             transition: transform 0.25s ease;
         }
 
-        /* Box racconto appena sotto la foto */
         .story-note-box {
             display: none;
             padding: 13px 16px;
@@ -835,6 +833,41 @@
                 font-size: 0.86rem;
             }
         }
+    
+        .lightbox-request-cta {
+            font-size: 0.78rem;
+            color: #9ab3a8;
+            line-height: 1.4;
+        }
+        .lightbox-request-link {
+            color: #6ee7b7;
+            text-decoration: underline;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+        .lightbox-request-link:hover {
+            color: #d1fae5;
+            text-shadow: 0 0 10px rgba(110, 231, 183, 0.55);
+        }
+        @media (max-width: 640px) {
+            .lightbox-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .lightbox-controls {
+                width: 100%;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .lightbox-request-cta {
+                margin-right: auto;
+                font-size: 0.75rem;
+            }
+        }
+    
     </style>
     <meta name="description" content="Switzerland – Poschiavo — Scatti a Spasso by Stefano Adami">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="38d4ade3-e2cb-444d-b45e-6ccc71b71736"></script>
@@ -930,6 +963,7 @@
             <div class="lightbox-bar">
                 <span id="lightbox-caption"></span>
                 <div class="lightbox-controls">
+                    <span id="lightbox-request-cta" class="lightbox-request-cta">Need the original or a print? <a class="lightbox-request-link" onclick="requestPhotoFromLightbox()">Write to me</a></span>
                     <button type="button" class="icon-btn" onclick="prevPhoto()" title="Previous">&lsaquo;</button>
                     <button type="button" class="icon-btn" onclick="nextPhoto()" title="Next">&rsaquo;</button>
                     <a id="lightbox-download" href="" download class="icon-btn" title="Download">
@@ -1145,6 +1179,14 @@
 
         function closeContactModal() {
             document.getElementById('contact-modal').style.display = 'none';
+            if (activePhotoForRequest) {
+                const msgField = document.getElementById('message');
+                const template = `Hi Stefano, I would like information about the original or a print for the photo: ${activePhotoForRequest}`;
+                if (msgField && msgField.value.trim() === template.trim()) {
+                    msgField.value = '';
+                }
+                activePhotoForRequest = null;
+            }
         }
 
         function closeContactModalOnOutside(event) {
@@ -1153,6 +1195,37 @@
             }
         }
 
+
+        let activePhotoForRequest = null;
+
+        function extractPhotoFilename(photo) {
+            if (!photo) return '';
+            const raw = (photo.file || '').toString().trim();
+            if (!raw) return '';
+            const clean = raw.split('?')[0].split('#')[0];
+            const parts = clean.split('/');
+            return parts[parts.length - 1] || clean;
+        }
+
+        function requestPhotoFromLightbox() {
+            if (!storyPhotos.length) return;
+            const photo = storyPhotos[currentIndex] || null;
+            const filename = extractPhotoFilename(photo);
+            activePhotoForRequest = filename;
+            closeLightbox();
+            openContactModal();
+            const msgField = document.getElementById('message');
+            if (msgField && filename) {
+                const template = `Hi Stefano, I would like information about the original or a print for the photo: ${filename}`;
+                if (!msgField.value.trim()) {
+                    msgField.value = template;
+                } else if (!msgField.value.includes(filename)) {
+                    msgField.value = msgField.value.trimEnd() + '\n\n' + template;
+                }
+                msgField.focus();
+            }
+        }
+    
         const contactForm = document.getElementById('contact-form');
         contactForm.addEventListener('submit', async function(event) {
             event.preventDefault();
@@ -1268,7 +1341,8 @@
                             <div class="story-note-header">
                                 <button type="button" class="story-note-close" aria-label="Close note" title="Close note" onclick="togglePhotoNote(event, ${idx})">&times;</button>
                             </div>
-                            <div>${noteText.replace(/\n/g, '<br>')}</div>
+                            <div>${noteText.replace(/
+/g, '<br>')}</div>
                        </div>`
                     : '';
 
