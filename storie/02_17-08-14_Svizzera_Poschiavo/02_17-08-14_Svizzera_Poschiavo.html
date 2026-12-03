@@ -328,6 +328,7 @@
             -webkit-touch-callout: none;
         }
 
+        /* Bolla d'aria SVG in basso a destra sulla foto */
         .bubble-btn {
             position: absolute;
             right: 14px;
@@ -364,6 +365,7 @@
             transition: transform 0.25s ease;
         }
 
+        /* Box racconto appena sotto la foto */
         .story-note-box {
             display: none;
             padding: 13px 16px;
@@ -543,22 +545,8 @@
             gap: 10px;
             align-items: center;
         }
-       .lightbox-note {
-            font-size: 0.78rem;
-            color: #b4c2bc;
-            letter-spacing: 0.3px;
-            text-align: center;
-            width: 100%;
-        }
-        .lightbox-note a {
-            color: #6ee7b7;
-            text-decoration: underline;
-            cursor: pointer;
-        }
-        .lightbox-note a:hover {
-            color: #d1fae5;
-        }
-       .modal {
+
+        .modal {
             display: none;
             position: fixed;
             z-index: 1100;
@@ -827,41 +815,6 @@
                 font-size: 0.86rem;
             }
         }
-    
-        .lightbox-request-cta {
-            font-size: 0.78rem;
-            color: #9ab3a8;
-            line-height: 1.4;
-        }
-        .lightbox-request-link {
-            color: #6ee7b7;
-            text-decoration: underline;
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.2s ease, text-shadow 0.2s ease;
-        }
-        .lightbox-request-link:hover {
-            color: #d1fae5;
-            text-shadow: 0 0 10px rgba(110, 231, 183, 0.55);
-        }
-        @media (max-width: 640px) {
-            .lightbox-bar {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
-            .lightbox-controls {
-                width: 100%;
-                justify-content: flex-end;
-                flex-wrap: wrap;
-                gap: 8px;
-            }
-            .lightbox-request-cta {
-                margin-right: auto;
-                font-size: 0.75rem;
-            }
-        }
-    
     </style>
     <meta name="description" content="Svizzera – Poschiavo — Scatti a Spasso di Stefano Adami">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="38d4ade3-e2cb-444d-b45e-6ccc71b71736"></script>
@@ -959,7 +912,6 @@
             <div class="lightbox-bar">
                 <span id="lightbox-caption"></span>
                 <div class="lightbox-controls">
-                    <span id="lightbox-request-cta" class="lightbox-request-cta">Vuoi l'originale o una stampa? <a class="lightbox-request-link" onclick="requestPhotoFromLightbox()">Scrivimi</a></span>
                     <button type="button" class="icon-btn" onclick="prevPhoto()" title="Precedente">&lsaquo;</button>
                     <button type="button" class="icon-btn" onclick="nextPhoto()" title="Successiva">&rsaquo;</button>
                     <a id="lightbox-download" href="" download class="icon-btn" title="Scarica">
@@ -971,11 +923,8 @@
                     </a>
                     <button type="button" class="icon-btn" onclick="closeLightbox()" title="Chiudi">&times;</button>
                 </div>
-             </div>
-               <div class="lightbox-note">
-              Ti serve la risoluzione originale o un formato specifico per stampa? <a onclick="closeLightbox(); openContactModal();">Scrivimi.</a>
-              </div>
-           </div>
+            </div>
+        </div>
     </div>
 
     <div id="about-modal" class="modal" onclick="closeInfoModalOnOutside(event, 'about-modal')">
@@ -1178,14 +1127,6 @@
 
         function closeContactModal() {
             document.getElementById('contact-modal').style.display = 'none';
-            if (activePhotoForRequest) {
-                const msgField = document.getElementById('message');
-                const template = `Ciao Stefano, vorrei avere informazioni sull'originale o su una stampa per la foto: ${activePhotoForRequest}`;
-                if (msgField && msgField.value.trim() === template.trim()) {
-                    msgField.value = '';
-                }
-                activePhotoForRequest = null;
-            }
         }
 
         function closeContactModalOnOutside(event) {
@@ -1194,37 +1135,6 @@
             }
         }
 
-
-        let activePhotoForRequest = null;
-
-        function extractPhotoFilename(photo) {
-            if (!photo) return '';
-            const raw = (photo.file || '').toString().trim();
-            if (!raw) return '';
-            const clean = raw.split('?')[0].split('#')[0];
-            const parts = clean.split('/');
-            return parts[parts.length - 1] || clean;
-        }
-
-        function requestPhotoFromLightbox() {
-            if (!storyPhotos.length) return;
-            const photo = storyPhotos[currentIndex] || null;
-            const filename = extractPhotoFilename(photo);
-            activePhotoForRequest = filename;
-            closeLightbox();
-            openContactModal();
-            const msgField = document.getElementById('message');
-            if (msgField && filename) {
-                const template = `Ciao Stefano, vorrei avere informazioni sull'originale o su una stampa per la foto: ${filename}`;
-                if (!msgField.value.trim()) {
-                    msgField.value = template;
-                } else if (!msgField.value.includes(filename)) {
-                    msgField.value = msgField.value.trimEnd() + '\n\n' + template;
-                }
-                msgField.focus();
-            }
-        }
-    
         const contactForm = document.getElementById('contact-form');
         contactForm.addEventListener('submit', async function(event) {
             event.preventDefault();
@@ -1340,8 +1250,7 @@
                             <div class="story-note-header">
                                 <button type="button" class="story-note-close" aria-label="Chiudi nota" onclick="togglePhotoNote(event, ${idx})">&times;</button>
                             </div>
-                            <div>${noteText.replace(/
-/g, '<br>')}</div>
+                            <div>${noteText.replace(/\n/g, '<br>')}</div>
                        </div>`
                     : '';
 
