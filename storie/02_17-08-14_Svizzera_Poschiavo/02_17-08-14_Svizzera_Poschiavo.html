@@ -1368,6 +1368,77 @@
             if (e.key === 'ArrowLeft') prevPhoto();
         });
 
+const lightboxEl = document.getElementById('lightbox');
+        const lightboxImgEl = document.getElementById('lightbox-img');
+        let pointerStartX = null;
+        let pointerStartY = null;
+        let didSwipe = false;
+        let wheelLock = false;
+
+        function onLightboxStart(x, y) {
+            if (!lightboxEl || lightboxEl.style.display !== 'flex') return;
+            pointerStartX = x;
+            pointerStartY = y;
+            didSwipe = false;
+        }
+
+        function onLightboxEnd(x, y) {
+            if (pointerStartX === null || pointerStartY === null) return;
+            const dx = x - pointerStartX;
+            const dy = y - pointerStartY;
+            pointerStartX = null;
+            pointerStartY = null;
+
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                didSwipe = true;
+                if (dx < 0) nextPhoto();
+                else prevPhoto();
+            }
+        }
+
+        if (lightboxEl) {
+            lightboxEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) onLightboxStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            lightboxEl.addEventListener('touchend', (e) => {
+                const t = e.changedTouches[0];
+                if (t) onLightboxEnd(t.clientX, t.clientY);
+            }, { passive: true });
+
+            lightboxEl.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                onLightboxStart(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mouseup', (e) => {
+                if (pointerStartX === null) return;
+                onLightboxEnd(e.clientX, e.clientY);
+            });
+
+            lightboxEl.addEventListener('click', (e) => {
+                if (didSwipe) {
+                    e.stopPropagation();
+                    didSwipe = false;
+                }
+            }, true);
+
+            lightboxEl.addEventListener('wheel', (e) => {
+                if (lightboxEl.style.display !== 'flex' || wheelLock) return;
+                const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+                if (Math.abs(delta) < 25) return;
+                e.preventDefault();
+                wheelLock = true;
+                if (delta > 0) nextPhoto();
+                else prevPhoto();
+                setTimeout(() => { wheelLock = false; }, 220);
+            }, { passive: false });
+        }
+
+        if (lightboxImgEl) {
+            lightboxImgEl.draggable = false;
+        }
+        
         fetch('02_17-08-14 Svizzera_Poschiavo.json?t=' + Date.now())
             .then(r => r.json())
             .then(renderStory)
