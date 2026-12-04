@@ -1154,9 +1154,34 @@
             }
         }
 
+        let lastAutoFilledMessage = '';
+
+        function getCurrentLightboxPhoto() {
+            const lightboxOpen = document.getElementById('lightbox').style.display === 'flex';
+            if (!lightboxOpen || !Array.isArray(storyPhotos) || !storyPhotos.length) return null;
+            return storyPhotos[currentIndex] || null;
+        }
+
         function openContactModal() {
-            document.getElementById('contact-modal').style.display = 'flex';
-            document.getElementById('form-status').textContent = '';
+            const modal = document.getElementById('contact-modal');
+            const statusEl = document.getElementById('form-status');
+            const msgEl = document.getElementById('message');
+            const activePhoto = getCurrentLightboxPhoto();
+            if (statusEl) statusEl.textContent = '';
+            if (msgEl) {
+                const currentVal = msgEl.value;
+                const canAutofill = currentVal.trim() === '' || currentVal === lastAutoFilledMessage;
+                if (activePhoto && activePhoto.file && canAutofill) {
+                    const title = activePhoto.didascalia || activePhoto.file;
+                    const preset = `Hi Stefano, I'm writing regarding the photo "${title}" (file: ${activePhoto.file}). `;
+                    msgEl.value = preset;
+                    lastAutoFilledMessage = preset;
+                } else if (!activePhoto && currentVal === lastAutoFilledMessage) {
+                    msgEl.value = '';
+                    lastAutoFilledMessage = '';
+                }
+            }
+            modal.style.display = 'flex';
         }
 
         function closeContactModal() {
@@ -1192,6 +1217,7 @@
                     status.style.color = '#a3d9a5';
                     status.textContent = 'Message sent! I will reply soon.';
                     contactForm.reset();
+                    lastAutoFilledMessage = '';
                     setTimeout(() => {
                         closeContactModal();
                     }, 2000);
