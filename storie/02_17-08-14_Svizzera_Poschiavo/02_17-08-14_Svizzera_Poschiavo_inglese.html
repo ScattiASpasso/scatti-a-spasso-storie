@@ -944,8 +944,8 @@
             <div class="lightbox-bar">
                 <span id="lightbox-caption"></span>
                 <div class="lightbox-controls">
-                <button type="button" class="icon-btn" onclick="prevPhoto()" title="${isIt ? "Precedente" : "Previous"}">&#9664;</button>
-                <button type="button" class="icon-btn" onclick="nextPhoto()" title="${isIt ? "Successiva" : "Next"}">&#9654;</button>
+                <button type="button" class="icon-btn" onclick="prevPhoto()" title="Previous">&#9664;</button>
+                <button type="button" class="icon-btn" onclick="nextPhoto()" title="Next">&#9654;</button>
                     <a id="lightbox-download" href="" download class="icon-btn" title="Download">
                         <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1080,6 +1080,8 @@
         let visibleStoryPhotosLimit = STORY_PHOTOS_BATCH_SIZE;
         let storyPhotos = [];
         let currentIndex = 0;
+        let activeLightboxPhoto = null;
+        let lastAutoFilledMessage = '';
 
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1156,8 +1158,29 @@
         }
 
         function openContactModal() {
-            document.getElementById('contact-modal').style.display = 'flex';
-            document.getElementById('form-status').textContent = '';
+            const modal = document.getElementById('contact-modal');
+            const statusEl = document.getElementById('form-status');
+            const msgEl = document.getElementById('message');
+            const lightboxOpen = document.getElementById('lightbox').style.display === 'flex';
+
+            if (statusEl) statusEl.textContent = '';
+
+            if (msgEl) {
+                const currentVal = msgEl.value;
+                const canAutofill = currentVal.trim() === '' || currentVal === lastAutoFilledMessage;
+
+                if (lightboxOpen && activeLightboxPhoto && activeLightboxPhoto.file && canAutofill) {
+                    const titolo = activeLightboxPhoto.titolo || activeLightboxPhoto.file;
+                    const preset = `Hi Stefano, I'm writing regarding the photo "${titolo}" (file: ${activeLightboxPhoto.file}). `;
+                    msgEl.value = preset;
+                    lastAutoFilledMessage = preset;
+                } else if (!lightboxOpen && currentVal === lastAutoFilledMessage) {
+                    msgEl.value = '';
+                    lastAutoFilledMessage = '';
+                }
+            }
+
+            modal.style.display = 'flex';
         }
 
         function closeContactModal() {
@@ -1193,6 +1216,7 @@
                     status.style.color = '#a3d9a5';
                     status.textContent = 'Message sent! I will reply soon.';
                     contactForm.reset();
+                    lastAutoFilledMessage = '';
                     setTimeout(() => {
                         closeContactModal();
                     }, 2000);
@@ -1348,11 +1372,14 @@
             dl.href = photo.file;
             dl.setAttribute('download', photo.file);
 
+            activeLightboxPhoto = photo ? { file: photo.file || '', titolo: photo.didascalia || '' } : null;
+
             document.getElementById('lightbox').style.display = 'flex';
         }
 
         function closeLightbox() {
             document.getElementById('lightbox').style.display = 'none';
+            activeLightboxPhoto = null;
         }
 
         function nextPhoto() {
